@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lung Nodule Protocol (2026 Guidelines)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f4f7fb;
+            padding: 2rem 1rem;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+            padding: 2rem 2rem 2.5rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            border-bottom: 3px solid #b0d4f0;
+            padding-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            font-size: 0.8rem;
+            background: #dbeafe;
+            color: #1a4b7a;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem 2.5rem;
+            margin: 1rem 0 1.8rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e9edf2;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .meta strong {
+            color: #0f2b44;
+        }
+        .summary-box {
+            background: #f0f7fe;
+            border-left: 6px solid #2b6a9e;
+            padding: 1.2rem 1.8rem;
+            border-radius: 18px;
+            margin-bottom: 2rem;
+        }
+        .summary-box p {
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin: 2rem 0 1.2rem;
+        }
+        @media (max-width: 700px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.3rem 1.5rem 1.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid #e4eaf1;
+            transition: 0.15s;
+        }
+        .card h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: #0b2d4b;
+        }
+        .card h2 span {
+            background: #d6e3f0;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            padding: 0.1rem 0.7rem;
+            font-weight: 500;
+            color: #1f4a73;
+        }
+        .nodule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .nodule-table th {
+            background: #eef3f9;
+            font-weight: 600;
+            color: #1f3a57;
+            padding: 0.6rem 0.4rem;
+            border-bottom: 2px solid #cbd7e6;
+            text-align: left;
+        }
+        .nodule-table td {
+            padding: 0.7rem 0.4rem;
+            border-bottom: 1px solid #e1e8f0;
+            vertical-align: top;
+        }
+        .nodule-table tr:last-child td {
+            border-bottom: none;
+        }
+        .tag {
+            display: inline-block;
+            background: #e4edf7;
+            border-radius: 30px;
+            padding: 0.1rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: #1d4b77;
+            margin-right: 4px;
+        }
+        .tag.green {
+            background: #dff0e6;
+            color: #0f543a;
+        }
+        .tag.orange {
+            background: #fdefe3;
+            color: #a55a1a;
+        }
+        .tag.red {
+            background: #f8e1e1;
+            color: #a13030;
+        }
+        .icon {
+            font-size: 1.2rem;
+        }
+        .footnote {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            background: #f9fcff;
+            padding: 1rem 1.6rem;
+            border-radius: 40px;
+            border: 1px solid #dae3ed;
+            color: #1e3b57;
+        }
+        .footnote strong {
+            color: #0f2b44;
+        }
+        .disclaimer {
+            margin-top: 2rem;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1.2rem 1.8rem;
+            color: #4a5c72;
+            font-size: 0.9rem;
+            border: 1px solid #dde5ef;
+        }
+        .disclaimer a {
+            color: #1e6a9b;
+            text-decoration: none;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #dce4ee;
+            margin: 1.8rem 0;
+        }
+        .highlight {
+            background: #faf3e0;
+            padding: 0.1rem 0.2rem;
+            border-radius: 6px;
+        }
+        .flex-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 0.8rem 0 0.2rem;
+        }
+        .pill {
+            background: #ecf3fa;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #1f4b74;
+        }
+        .pill strong {
+            font-weight: 600;
+        }
+        .key-update {
+            margin: 1.2rem 0 0.5rem;
+            background: #e5f0fa;
+            border-radius: 12px;
+            padding: 0.8rem 1.2rem;
+            border-left: 4px solid #2d6f9e;
+        }
+        .key-update strong {
+            color: #0a314f;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>
+        <span>🫁 Lung Nodule Management Protocol</span>
+        <span class="badge">2026 update</span>
+    </h1>
+    <div class="meta">
+        <div><strong>📅 Based on:</strong> ACR Appropriateness Criteria® 2025, Fleischner Society 2017/2026 updates, STS 2026, ESTI 2026</div>
+        <div><strong>👥 For:</strong> Incidental &amp; screening-detected nodules in adults (≥35 y)</div>
+    </div>
+
+    <div class="summary-box">
+        <p><span style="font-weight:600; font-size:1.1rem;">🔑 Key shift: </span> Most nodules are benign (≥96% even in high-risk populations) [citation:7]. New guidelines emphasize <strong>watchful waiting</strong>, <strong>risk-stratified imaging</strong>, and <strong>multidisciplinary decisions</strong>. Biopsy or surgery is reserved for suspicious/progressive nodules, not for routine use in small or low-risk lesions [citation:2].</p>
+    </div>
+
+    <!-- 2-COLUMN LAYOUT: Risk factors + Timing -->
+    <div class="grid-2col">
+        <div class="card">
+            <h2><span class="icon">⚖️</span> Risk stratifiers <span>factors</span></h2>
+            <ul style="list-style: none; padding-left: 0.2rem;">
+                <li style="padding: 0.3rem 0; border-bottom: 1px solid #ecf1f7;">✔ <strong>Size</strong> (avg. long + short axis) — <6 mm, 6–8 mm, >8 mm [citation:8]</li>
+                <li style="padding: 0.3rem 0; border-bottom: 1px solid #ecf1f7;">✔ <strong>Morphology</strong>: solid, part-solid (GGO + solid), pure ground-glass [citation:4]</li>
+                <li style="padding: 0.3rem 0; border-bottom: 1px solid #ecf1f7;">✔ <strong>Patient history</strong>: age, smoking (pack-years), prior cancer, asbestos</li>
+                <li style="padding: 0.3rem 0; border-bottom: 1px solid #ecf1f7;">✔ <strong>Change over time</strong>: growth ≥2 mm avg diameter or ≥25% volume [citation:8]</li>
+                <li style="padding: 0.3rem 0;">✔ <strong>High-risk features</strong>: spiculated margins, upper lobe, irregular border [citation:7][citation:10]</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2><span class="icon">⏱️</span> Follow‑up timing <span>CT intervals</span></h2>
+            <div style="font-size:0.95rem;">
+                <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px solid #e2eaf2;"><span style="font-weight:500;">Nodule size</span><span style="font-weight:500;">Recommended interval</span></div>
+                <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px solid #edf2f8;"><span>&lt;6 mm (solid, low risk)</span><span>Optional 12 mo, then stop if stable [citation:8]</span></div>
+                <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px solid #edf2f8;"><span>6–8 mm solid</span><span>CT 6–12 mo, then 18–24 mo [citation:8]</span></div>
+                <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px solid #edf2f8;"><span>&gt;8 mm solid</span><span>CT 3 mo, then 6–12 mo, consider PET/CT or biopsy [citation:8][citation:6]</span></div>
+                <div style="display:flex; justify-content:space-between; padding:0.4rem 0; border-bottom:1px solid #edf2f8;"><span>GGO / subsolid ≥6 mm</span><span>CT 6–12 mo, then 2‑yearly for 5 y [citation:8]</span></div>
+                <div style="display:flex; justify-content:space-between; padding:0.4rem 0;"><span>Part‑solid (solid &lt;6 mm)</span><span>3–6 mo, then yearly for 5 y [citation:8][citation:10]</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN TABLE: Solid & Subsolid -->
+    <div style="margin: 1.8rem 0 1.2rem;">
+        <h2 style="font-size:1.3rem; font-weight:600; display:flex; gap:0.5rem; align-items:center; margin-bottom:0.8rem;">
+            <span>📋 Step‑by‑step protocol</span>
+            <span style="font-size:0.8rem; font-weight:400; background:#e4ecf5; padding:0.1rem 1rem; border-radius:30px;">incidental &amp; screening</span>
+        </h2>
+
+        <table class="nodule-table">
+            <thead>
+                <tr><th>Nodule type</th><th>Size</th><th>Initial action</th><th>Follow‑up &amp; notes</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="tag">Solid</span> single</td><td>&lt;6 mm</td><td>Optional CT at 12 mo (low risk) [citation:8]</td><td>If stable at 12 mo → no routine follow-up. <span class="pill"><strong>High-risk</strong> + suspicious</span> consider 12-mo CT [citation:8]</td></tr>
+                <tr><td><span class="tag">Solid</span> single</td><td>6–8 mm</td><td>CT at 6–12 mo</td><td>If stable → CT at 18–24 mo. <span class="pill"><strong>≥8 mm</strong> consider PET/CT if suspicious [citation:8]</span></td></tr>
+                <tr><td><span class="tag">Solid</span> single</td><td>&gt;8 mm</td><td>CT at 3 mo</td><td>Then CT at 6–12 mo &amp; 18–24 mo if stable. PET/CT or biopsy for high-risk [citation:6][citation:8]</td></tr>
+                <tr><td><span class="tag green">GGO</span> (pure)</td><td>&lt;6 mm</td><td>Consider CT at 2 y &amp; 4 y</td><td>Follow-up if solid component appears. Total 5‑year surveillance [citation:8]</td></tr>
+                <tr><td><span class="tag green">GGO</span> (pure)</td><td>≥6 mm</td><td>CT at 6–12 mo</td><td>If persistent → CT every 2 years for 5 years. Stable → stop [citation:8][citation:10]</td></tr>
+                <tr><td><span class="tag orange">Part‑solid</span></td><td>any (solid &lt;6 mm)</td><td>CT at 3–6 mo</td><td>If unchanged → yearly for 5 years. If solid component ≥6 mm → manage as solid [citation:8]</td></tr>
+                <tr><td><span class="tag orange">Part‑solid</span></td><td>solid ≥8 mm</td><td>CT at 3–6 mo, PET/CT + biopsy</td><td>Consider MDT evaluation. Resection if growth or solid component enlarges [citation:2][citation:6]</td></tr>
+            </tbody>
+        </table>
+        <div style="font-size:0.8rem; margin-top:0.5rem; color:#3d5d7a;">* Measurements: average of long &amp; short axes, rounded to nearest mm. Volume assessment preferred where available [citation:8][citation:6]</div>
+    </div>
+
+    <!-- 2026 UPDATES + STS BENCHMARKS -->
+    <div style="display:flex; flex-wrap:wrap; gap:1.5rem; margin: 1.8rem 0 0.8rem;">
+        <div style="flex:1; min-width:220px; background:#f3f8ff; padding:1rem 1.4rem; border-radius:18px;">
+            <div style="font-weight:600; font-size:1rem;">🆕 2026 key changes</div>
+            <ul style="margin-top:0.4rem; list-style:none; padding-left:0;">
+                <li style="padding:0.2rem 0;">• <strong>Simple/complex</strong> morphology replaces old trichotomy [citation:4]</li>
+                <li style="padding:0.2rem 0;">• <strong>Biopsy threshold</strong> higher: reserved for ≥9–15 mm or growth [citation:12]</li>
+                <li style="padding:0.2rem 0;">• <strong>Volumetry</strong> (VDT) recommended for solid nodules [citation:6]</li>
+                <li style="padding:0.2rem 0;">• <strong>12‑week treatment</strong> benchmark for suspicious lesions [citation:2]</li>
+            </ul>
+        </div>
+        <div style="flex:1; min-width:220px; background:#f2f7f2; padding:1rem 1.4rem; border-radius:18px;">
+            <div style="font-weight:600; font-size:1rem;">🛡️ Safety benchmarks (STS 2026)</div>
+            <ul style="margin-top:0.4rem; list-style:none; padding-left:0;">
+                <li style="padding:0.2rem 0;">• Pneumothorax from biopsy: <strong>&lt;5%</strong> [citation:2]</li>
+                <li style="padding:0.2rem 0;">• Major bleeding: <strong>&lt;2%</strong> [citation:2]</li>
+                <li style="padding:0.2rem 0;">• MDT decision before major resection [citation:2]</li>
+                <li style="padding:0.2rem 0;">• Smoking cessation &amp; rehab prioritized [citation:2]</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ACTION FLOW (simple decision) -->
+    <div style="background:#fafcfd; border-radius:24px; padding:1.2rem 1.5rem; margin:1.8rem 0; border:1px solid #cbdae8;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.8rem 1.8rem;">
+            <span style="font-weight:600; font-size:1.05rem;">🧭 Quick decision flow</span>
+            <span><span class="tag green">Low risk</span> &lt;6 mm → optional CT at 12 mo</span>
+            <span><span class="tag orange">Intermediate</span> 6–8 mm → CT at 6–12 mo</span>
+            <span><span class="tag red">High risk</span> &gt;8 mm or growth → CT 3 mo + PET/CT ± biopsy</span>
+        </div>
+        <div style="margin-top:0.5rem; font-size:0.9rem; color:#2f4b6b;">Progressing nodule (≥2 mm growth or new solid component) → escalate to MDT evaluation. Stable for 2–5 years → discharge [citation:8][citation:10].</div>
+    </div>
+
+    <!-- footnotes + patient-friendly -->
+    <div class="footnote">
+        <strong>👩‍⚕️ For patients:</strong> Most nodules are scar tissue or benign (up to 98%) [citation:7]. Follow‑up intervals are designed to avoid unnecessary procedures. If you are a smoker or have risk factors, your doctor may suggest more frequent imaging. Bring old scans to each visit — comparison is crucial.
+    </div>
+
+    <!-- CITATIONS & DISCLAIMER -->
+    <hr />
+    <div class="disclaimer">
+        <strong>📚 Sources &amp; guidelines referenced</strong> <br />
+        ACR Appropriateness Criteria® Radiologic Management of Pulmonary Nodules and Masses (2025/2026) [citation:1][citation:5]; Fleischner Society 2017 + 2026 terminology update [citation:4][citation:12]; STS 2026 multidisciplinary recommendations [citation:2]; ESTI nodule management (2026) [citation:6]; American Lung Association [citation:3]; Mayo Clinic [citation:7]; UnitedHealthcare / Fleischner-based incidental nodule protocol [citation:8]; Chinese consensus (2025–2026) ; Queensland Health [citation:10].<br /><br />
+        <span style="font-weight:500;">⚠️ Disclaimer:</span> This is an educational summary. Clinical decisions must be individualized and made by a qualified healthcare team. Not a substitute for professional judgment.
+    </div>
+    <div style="text-align:right; font-size:0.75rem; color:#617b95; margin-top:0.5rem;">Updated with 2026 guidelines • v1.0</div>
+</div>
+</body>
+</html>
